@@ -60,6 +60,7 @@ const CSS_FILES = [
   join(ROOT, 'frontend/src/components/tabs/plan/plan.css'),
   // Pluggable budget-engines lens switcher + 50/30/20 pane (bgl-* classes)
   join(ROOT, 'frontend/src/components/tabs/plan/budgetLens/budgetLens.css'),
+  join(ROOT, 'frontend/src/components/tabs/plan/budgetLens/budgetOverview.css'),
   // The budgeting-method menu, Compare modal and first-run chooser (Budget Onboarding cards port).
   join(ROOT, 'frontend/src/components/tabs/plan/budgetLens/methods.css'),
   // The 50/30/20 screen + its onboarding (Budget Onboarding cards port, pt-* classes).

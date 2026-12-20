@@ -8,6 +8,8 @@ import { ZeroBasedPane } from './zeroBased/ZeroBasedPane'
 import { ProportionalPane } from './proportional/ProportionalPane'
 import { GenericEnginePane } from './GenericEnginePane'
 import { FirstRun } from './FirstRun'
+import { useState } from 'react'
+import { BudgetOverview } from './BudgetOverview'
 import { CompareMethodsModal } from './CompareMethodsModal'
 import { SwitchMethodModal } from './SwitchMethodModal'
 import { OnboardHost } from './OnboardHost'
@@ -34,6 +36,8 @@ export function BudgetLensPane({
   /** Bumped by Plan.tsx's "Manage categories" modal — forwarded so the budget refreshes. */
   categoriesVersion?: number
 }) {
+  const [overview, setOverview] = useState(false)
+
   // An existing budgeter (hasBudgetData) always sees their real budget; the chooser is for a
   // book with nothing to lose, and never comes back once a method is picked.
   const showFirstRun = lens.introLoaded && !lens.introDismissed && !lens.hasBudgetData
@@ -94,7 +98,11 @@ export function BudgetLensPane({
       ) : (
         home && (
           <div key={home.id} className="bgl-pane">
-            {paneFor(home)}
+            <div className="bgl-view-switch" role="group" aria-label="Budget view">
+              <button type="button" aria-pressed={!overview} className={!overview ? 'is-active' : ''} onClick={() => setOverview(false)}>Budget</button>
+              <button type="button" aria-pressed={overview} className={overview ? 'is-active' : ''} onClick={() => setOverview(true)}>Overview</button>
+            </div>
+            {overview && home.configured ? <BudgetOverview engineId={home.id} /> : paneFor(home)}
           </div>
         )
       )}

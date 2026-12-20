@@ -1,0 +1,40 @@
+# Isolated preview deployment for the Wealthi-inspired budget work.
+#
+# Deploy this file as a separate Coolify Compose resource from the feature branch.
+# Coolify should route the chosen preview domain to service "app" on port 8080.
+# Do NOT point this resource at the production volumes or production container.
+#
+# Required Coolify environment variable:
+#   AUTH_PASSWORD=<a different password for this preview instance>
+#
+# This builds from the checked-out branch. It does not pull or replace the production image.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: open-net-worth:wealthi-budget-preview
+    expose:
+      - "8080"
+    command: ["python3", "-m", "uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8080", "--loop", "asyncio"]
+    environment:
+      AUTH_PASSWORD: ${AUTH_PASSWORD:?AUTH_PASSWORD is required for the preview instance}
+      ONW_CODEX_TRANSPORT: "app_server"
+      ONW_CODEX_NATIVE_TOOLS: "0"
+      AUTH_TRUST_LOOPBACK: "false"
+    volumes:
+      - onw-preview-data:/home/onw/.open-net-worth
+      - onw-preview-codex:/home/onw/.codex
+      - onw-preview-claude:/home/onw/.claude
+      - onw-preview-opencode:/home/onw/.local/share/opencode
+    restart: unless-stopped
+
+volumes:
+  onw-preview-data:
+    name: open-net-worth-preview-data
+  onw-preview-codex:
+    name: open-net-worth-preview-codex
+  onw-preview-claude:
+    name: open-net-worth-preview-claude
+  onw-preview-opencode:
+    name: open-net-worth-preview-opencode
