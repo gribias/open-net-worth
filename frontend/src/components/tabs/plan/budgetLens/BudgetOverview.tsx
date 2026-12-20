@@ -138,7 +138,7 @@ export function BudgetOverview({ engineId }: Props) {
         <article className="bo-overview__metric">
           <span>Projected spend</span>
           <strong>{money(forecast, currency)}</strong>
-          <small>{month === currentYm() ? 'Current month run-rate' : 'Closed-month actual'}</small>
+          <small>{month === currentYm() ? 'Month-to-date pace extrapolated to month-end' : 'Closed-month actual'}</small>
         </article>
         <article className="bo-overview__metric">
           <span>Over plan</span>
